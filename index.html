@@ -692,10 +692,10 @@ DT.TERRAIN = {
   'n': { name: '눈 덮인 숲', tex: 'snow',  cost: 2, horseCost: 3, avoid: 20, defBonus: 0, wall: 'snow', obj: 'snowpine' },
   '^': { name: '눈 덮인 산', tex: 'snow',  cost: 2, avoid: 10, defBonus: 30, wall: 'rock', noHorse: true },
   'Y': { name: '오군 군기',  tex: 'snow',  cost: Infinity, avoid: 0, defBonus: 0, wall: 'snow', obj: 'flag_red' },
-  // 9장 남만
+  // 9장 남만 (글자가 1부와 겹치지 않게: y 야자수, q 독늪)
   'j': { name: '밀림',       tex: 'jungle', cost: 2, horseCost: 3, avoid: 15, defBonus: 0, wall: 'earth', burnable: true },
-  'P': { name: '야자수',     tex: 'jungle', cost: 2, horseCost: 3, avoid: 20, defBonus: 0, wall: 'earth', obj: 'palm', burnable: true },
-  'v': { name: '독늪',       tex: 'swamp',  cost: 2, horseCost: 3, avoid: 0,  defBonus: 0, wall: 'earth', poison: 0.1 },
+  'y': { name: '야자수',     tex: 'jungle', cost: 2, horseCost: 3, avoid: 20, defBonus: 0, wall: 'earth', obj: 'palm', burnable: true },
+  'q': { name: '독늪',       tex: 'swamp',  cost: 2, horseCost: 3, avoid: 0,  defBonus: 0, wall: 'earth', poison: 0.1 },
   // 10장 기산
   'O': { name: '목우유마',   tex: 'dirt',  cost: Infinity, avoid: 0, defBonus: 0, wall: 'earth', obj: 'woodox', supply: 10 },
   'C': { name: '절벽',       tex: 'rock',  cost: Infinity, avoid: 0, defBonus: 0, wall: 'rock' },
@@ -769,14 +769,14 @@ DT.UNIT_TYPES = {
 
   // 적 장수
   chengyuanzhi: { name: '정원지', cls: 'infantry', sprite: 'chengyuanzhi', portrait: 'chengyuanzhi', faction: 'yellow', hero: true, level: 3,  hp: 38, atk: 14, def: 7,  boss: true, scale: 1.06 },
-  lubu:         { name: '여포',   cls: 'cavalry',  sprite: 'lubu',         portrait: 'lubu',         faction: 'dong',   hero: true, level: 15, hp: 64, atk: 20, def: 16, boss: true, scale: 1.18 },
+  lubu:         { name: '여포',   cls: 'cavalry',  sprite: 'lubu',         portrait: 'lubu',         faction: 'dong',   hero: true, level: 15, hp: 64, atk: 17, def: 15, boss: true, scale: 1.18 },
   zhanghe:      { name: '장합',   cls: 'spear',    sprite: 'zhanghe',      portrait: 'zhanghe',      faction: 'wei',    hero: true, level: 9,  hp: 46, atk: 18, def: 11, boss: true },
   caocao:       { name: '조조',   cls: 'lord',     sprite: 'caocao',       portrait: 'caocao',       faction: 'wei',    hero: true, level: 12, hp: 54, atk: 19, def: 13, boss: true },
   xiahouyuan:   { name: '하후연', cls: 'infantry', sprite: 'xiahouyuan',   portrait: 'xiahouyuan',   faction: 'wei',    hero: true, level: 12, hp: 60, atk: 22, def: 14, boss: true },
   // 사마의: 10장 보스. 쓰러뜨리면 죽지 않고 달아나요 (10장 stage 의 flees)
   simayi:       { name: '사마의', cls: 'tactician', sprite: 'simayi',     portrait: 'simayi',       faction: 'wei',    hero: true, level: 18, hp: 130, atk: 29, def: 19, boss: true },
-  // 장합: 따로 그린 그림이 없어 위군 기병 그림을 조금 크게 써요
-  zhanghe:      { name: '장합',   cls: 'cavalry',  sprite: 'soldier_cavalry', tint: 'blue',             faction: 'wei',    hero: true, level: 16, hp: 66, atk: 27, def: 15, scale: 1.12 },
+  // 10장 장합: 3장의 장합(zhanghe)과 같은 그림, 나이 든 명장이라 레벨·능력치가 높음. 구원하러 달려오므로 이동 6
+  zhanghe_late: { name: '장합',   cls: 'spear',    sprite: 'zhanghe',      portrait: 'zhanghe',      faction: 'wei',    hero: true, level: 16, hp: 66, atk: 27, def: 15, mov: 6 },
   // 맹획: 칠종칠금 — 쓰러뜨려도 사로잡혔다 풀려나요 (9장 stage 의 captures·lairs). caughtBefore: 이 싸움 전까지 잡힌 횟수
   menghuo:      { name: '맹획',   cls: 'infantry', sprite: 'menghuo',      portrait: 'menghuo',      faction: 'nanman', hero: true, level: 16, hp: 72, atk: 25, def: 15, boss: true, scale: 1.08, caughtBefore: 4 },
   zhurong:      { name: '축융부인', cls: 'infantry', sprite: 'zhurong',     portrait: 'zhurong',      faction: 'nanman', hero: true, level: 15, hp: 62, atk: 25, def: 13, range: [1, 2] },
@@ -796,6 +796,9 @@ DT.UNIT_TYPES = {
   dong_spear: { name: '동탁군 창병', cls: 'spear',    sprite: 'soldier_spear',   tint: 'purple', faction: 'dong', level: 1, hp: 22, atk: 11, def: 5 },
   dong_bow:   { name: '동탁군 궁병', cls: 'archer',   sprite: 'soldier_bow',     tint: 'purple', faction: 'dong', level: 1, hp: 18, atk: 10, def: 3 },
   dong_cav:   { name: '서량 기병',   cls: 'cavalry',  sprite: 'soldier_cavalry', tint: 'purple', faction: 'dong', level: 1, hp: 24, atk: 11, def: 5 },
+  // 2장 호로관: 유비 형제와 함께 싸우는 공손찬군 병사
+  gs_spear: { name: '공손찬군 창병', cls: 'spear',  sprite: 'soldier_spear', tint: 'green', faction: 'shu', level: 1, hp: 22, atk: 11, def: 5 },
+  gs_bow:   { name: '공손찬군 궁병', cls: 'archer', sprite: 'soldier_bow',   tint: 'green', faction: 'shu', level: 1, hp: 18, atk: 10, def: 3 },
 
   // 위군 일반병 (파랑)
   wei_sword: { name: '위군 검병', cls: 'infantry', sprite: 'soldier_sword',   tint: 'blue', faction: 'wei', level: 1, hp: 20, atk: 10, def: 4 },
@@ -922,6 +925,10 @@ DT.GOLD = { kill: 20, bossKill: 100, clearBase: 150, clearPerChapter: 50, start:
 // 병종 상성: 왼쪽이 오른쪽에 강함 (데미지 1.3배, 반대는 0.7배)
 DT.ADVANTAGE = { spear: 'cavalry', cavalry: 'archer', archer: 'spear' };
 
+// 레벨 보정: 적 일반병은 출전한 장수들의 평균 레벨 + offset 보다 높아지지 않아요 (적장은 그만큼 함께 약해짐).
+// 부대 레벨이 충분하면 그대로예요. on: false 로 끌 수 있어요.
+DT.LEVEL_CAP = { on: true, offset: 0 };
+
 // 경험치
 DT.EXP = { hit: 10, kill: 25, bossKill: 30, counterHit: 6, heal: 12, tactic: 12, levelUp: 100 };
 
@@ -1045,26 +1052,28 @@ DT.STAGES.ch2 = {
     { type: 'liubei',   side: 'ally', r: 11, c: 7 },
     { type: 'guanyu',   side: 'ally', r: 10, c: 6 },
     { type: 'zhangfei', side: 'ally', r: 10, c: 8 },
+    // 함께 싸우는 공손찬군 병사 (명부에 안 들어감, 부대 평균 레벨)
+    { type: 'gs_spear', side: 'ally', r: 11, c: 5 },
+    { type: 'gs_bow',   side: 'ally', r: 11, c: 9 },
 
-    { type: 'lubu', side: 'enemy', r: 2, c: 7, aggro: 5 },
-    { type: 'dong_sword', side: 'enemy', r: 3, c: 6,  lv: 2 },
-    { type: 'dong_sword', side: 'enemy', r: 3, c: 8,  lv: 2 },
+    { type: 'lubu', side: 'enemy', r: 2, c: 7, aggro: 3 },   // 관문 가까이 와야 움직임 → 졸병을 먼저 정리하고 셋이 둘러쌀 수 있게
+    // 궁병·양옆 기병은 아군이 가까이 올 때까지 진을 지킴 (한꺼번에 몰려오지 않게)
     { type: 'dong_spear', side: 'enemy', r: 4, c: 5,  lv: 2 },
     { type: 'dong_spear', side: 'enemy', r: 4, c: 9,  lv: 2 },
-    { type: 'dong_bow',   side: 'enemy', r: 2, c: 4,  lv: 2 },
-    { type: 'dong_bow',   side: 'enemy', r: 2, c: 10, lv: 2 },
-    { type: 'dong_cav',   side: 'enemy', r: 5, c: 4,  lv: 2 },
-    { type: 'dong_cav',   side: 'enemy', r: 5, c: 10, lv: 2 },
+    { type: 'dong_bow',   side: 'enemy', r: 2, c: 4,  lv: 1, aggro: 5 },
+    { type: 'dong_bow',   side: 'enemy', r: 2, c: 10, lv: 1, aggro: 5 },
+    { type: 'dong_cav',   side: 'enemy', r: 5, c: 4,  lv: 1, aggro: 5 },
+    { type: 'dong_cav',   side: 'enemy', r: 5, c: 10, lv: 1, aggro: 5 },
   ],
   events: [
     { id: 'reinforce', when: { turn: 3, phase: 'ally' }, do: [
       { focus: [2, 7] },
       { say: 'ch2_reinforce' },
-      { spawn: [ { type: 'dong_sword', r: 2, c: 6, lv: 4 }, { type: 'dong_sword', r: 2, c: 8, lv: 4 } ] },
+      { spawn: [ { type: 'dong_sword', r: 2, c: 6, lv: 1 }, { type: 'dong_sword', r: 2, c: 8, lv: 1 } ] },
     ]},
-    { id: 'cavalry', when: { turn: 5, phase: 'ally' }, do: [
+    { id: 'cavalry', when: { turn: 6, phase: 'ally' }, do: [
       { say: 'ch2_cavalry' },
-      { spawn: [ { type: 'dong_cav', r: 7, c: 0, lv: 4 }, { type: 'dong_cav', r: 7, c: 14, lv: 4 } ] },
+      { spawn: [ { type: 'dong_cav', r: 4, c: 0, lv: 1 }, { type: 'dong_cav', r: 4, c: 14, lv: 1 } ] },
     ]},
     { id: 'lubu_retreat', when: { hpBelow: { unit: 'lubu', pct: 0.5 } }, do: [
       { focus: 'lubu' },
@@ -1124,20 +1133,20 @@ DT.STAGES.ch3 = {
   ],
   units: [
     // 조운은 아두를 안고 있어 이동력 −1
-    { type: 'zhaoyun',    side: 'ally', r: 1,  c: 4,  movMod: -1, note: '아두를 품에 안음 (이동 −1)' },
+    // 단기구주: 아두를 안아 이동은 −1이지만, 이 싸움에서만 공격 +3 · 방어 +4
+    { type: 'zhaoyun',    side: 'ally', r: 1,  c: 4,  movMod: -1, atkMod: 3, defMod: 4, note: '아두를 품에 안음 (이동 −1) · 단기구주 (공격 +3, 방어 +4)' },
     { type: 'zhangfei',   side: 'ally', r: 9,  c: 12, facing: 'NE' },
     { type: 'liubei',     side: 'ally', r: 11, c: 11 },
     { type: 'zhugeliang', side: 'ally', r: 11, c: 13 },
 
     { type: 'zhanghe',   side: 'enemy', r: 0, c: 9, aggro: 5 },
-    { type: 'wei_cav',   side: 'enemy', r: 2, c: 10, lv: 4 },
-    { type: 'wei_cav',   side: 'enemy', r: 5, c: 9,  lv: 4 },
-    { type: 'wei_sword', side: 'enemy', r: 4, c: 9,  lv: 4 },
-    { type: 'wei_sword', side: 'enemy', r: 6, c: 10, lv: 4 },
-    { type: 'wei_spear', side: 'enemy', r: 5, c: 7,  lv: 4 },
-    { type: 'wei_spear', side: 'enemy', r: 8, c: 8,  lv: 4 },
-    { type: 'wei_bow',   side: 'enemy', r: 7, c: 10, lv: 4 },
-    { type: 'wei_bow',   side: 'enemy', r: 6, c: 6,  lv: 4 },
+    // 포위망: 조운이 가까이 올 때까지 자리를 지킴 (aggro) → 틈을 골라 뚫고 나가는 싸움
+    { type: 'wei_cav',   side: 'enemy', r: 2, c: 10, lv: 4, aggro: 4 },
+    { type: 'wei_cav',   side: 'enemy', r: 5, c: 9,  lv: 4, aggro: 4 },
+    { type: 'wei_sword', side: 'enemy', r: 4, c: 9,  lv: 4, aggro: 3 },
+    { type: 'wei_sword', side: 'enemy', r: 6, c: 10, lv: 4, aggro: 3 },
+    { type: 'wei_spear', side: 'enemy', r: 8, c: 8,  lv: 4, aggro: 3 },
+    { type: 'wei_bow',   side: 'enemy', r: 7, c: 10, lv: 4, aggro: 4 },
   ],
   events: [
     { id: 'pursuit', when: { turn: 2, phase: 'ally' }, do: [
@@ -1145,7 +1154,7 @@ DT.STAGES.ch3 = {
       { say: 'ch3_pursuit' },
       { spawn: [ { type: 'wei_cav', r: 0, c: 5, lv: 5 }, { type: 'wei_sword', r: 0, c: 6, lv: 5 } ] },
     ]},
-    { id: 'flank', when: { turn: 4, phase: 'ally' }, do: [
+    { id: 'flank', when: { turn: 5, phase: 'ally' }, do: [
       { focus: [2, 0] },
       { say: 'ch3_flank' },
       { spawn: [ { type: 'wei_spear', r: 2, c: 0, lv: 6 }, { type: 'wei_bow', r: 3, c: 0, lv: 6 } ] },
@@ -1182,7 +1191,7 @@ DT.STAGES.ch4 = {
   winText: '조조의 체력을 절반 이하로',
   loseText: '유비가 쓰러짐',
   joinsAfter: ['huangzhong'],
-  deploy: { max: 4, required: ['liubei', 'zhugeliang'], slots: [[6, 1], [4, 2], [8, 2], [7, 1], [5, 0], [3, 1]] },
+  deploy: { max: 5, required: ['liubei', 'zhugeliang'], slots: [[6, 1], [4, 2], [8, 2], [7, 1], [5, 0], [3, 1]] },
   terrain: [
     '...wwwwwwwwwwwUt',
     '.t.wwwwwwwwwwww.',
@@ -1290,24 +1299,25 @@ DT.STAGES.ch5 = {
     '000000000000111',
   ],
   units: [
-    { type: 'xiahouyuan', side: 'enemy', r: 1, c: 11, aggro: 5 },
-    { type: 'wei_bow',   side: 'enemy', r: 2, c: 10, lv: 9 },
-    { type: 'wei_bow',   side: 'enemy', r: 3, c: 12, lv: 9 },
-    { type: 'wei_bow',   side: 'enemy', r: 5, c: 12, lv: 9 },
-    { type: 'wei_spear', side: 'enemy', r: 4, c: 10, lv: 9 },
-    { type: 'wei_spear', side: 'enemy', r: 3, c: 8,  lv: 9 },
+    { type: 'xiahouyuan', side: 'enemy', r: 1, c: 11, aggro: 4 },
+    // 산 위 궁병·창병과 기병은 아군이 가까이 올 때까지 진을 지킴 → 앞의 검병부터 차례로 상대 (한꺼번에 덮치지 않게)
+    { type: 'wei_bow',   side: 'enemy', r: 2, c: 10, lv: 9, aggro: 4 },
+    { type: 'wei_bow',   side: 'enemy', r: 3, c: 12, lv: 9, aggro: 4 },
+    { type: 'wei_bow',   side: 'enemy', r: 5, c: 12, lv: 9, aggro: 4 },
+    { type: 'wei_spear', side: 'enemy', r: 4, c: 10, lv: 9, aggro: 4 },
+    { type: 'wei_spear', side: 'enemy', r: 3, c: 8,  lv: 9, aggro: 4 },
     { type: 'wei_sword', side: 'enemy', r: 5, c: 7,  lv: 9 },
     { type: 'wei_sword', side: 'enemy', r: 6, c: 9,  lv: 9 },
-    { type: 'wei_cav',   side: 'enemy', r: 7, c: 7,  lv: 9 },
-    { type: 'wei_cav',   side: 'enemy', r: 8, c: 10, lv: 9 },
+    { type: 'wei_cav',   side: 'enemy', r: 7, c: 7,  lv: 9, aggro: 5 },
+    { type: 'wei_cav',   side: 'enemy', r: 8, c: 10, lv: 9, aggro: 5 },
   ],
   events: [
-    { id: 'flank', when: { turn: 3, phase: 'ally' }, do: [
+    { id: 'flank', when: { turn: 4, phase: 'ally' }, do: [
       { focus: [12, 14] },
       { say: 'ch5_flank' },
       { spawn: [ { type: 'wei_cav', r: 12, c: 14, lv: 9 }, { type: 'wei_cav', r: 11, c: 14, lv: 9 } ] },
     ]},
-    { id: 'reinforce', when: { turn: 4, phase: 'ally' }, do: [
+    { id: 'reinforce', when: { turn: 5, phase: 'ally' }, do: [
       { focus: [0, 9] },
       { say: 'ch5_reinforce' },
       { spawn: [ { type: 'wei_sword', r: 0, c: 9, lv: 10 }, { type: 'wei_spear', r: 0, c: 8, lv: 10 } ] },
@@ -1716,19 +1726,19 @@ DT.STAGES.ch9 = {
   deploy: { max: 5, required: ['zhugeliang', 'weiyan'], slots: [[11, 2], [10, 1], [10, 3], [11, 1], [12, 2], [9, 1]] },
   // 맵 글자: j 밀림(이동 2)  P 야자수  v 독늪(남만군 아닌 유닛은 턴마다 −10%)  . 풀밭  t 움막  m 산  R 바위
   terrain: [
-    'jjPjjjjvvjvvR.tm',
-    'jPjj.jvvvvvj...t',
-    'jj.jP.jvjvv..t.m',
-    'Pj..j..jvvj.R.Pm',
-    'jjj..j..jv.j..jP',
-    'jPjj...t...jPjjj',
-    'jj.jj....t..jjPj',
-    'Pj..j.t...mmmmmm',
+    'jjyjjjjqqjqqR.tm',
+    'jyjj.jqqqqqj...t',
+    'jj.jy.jqjqq..t.m',
+    'yj..j..jqqj.R.ym',
+    'jjj..j..jq.j..jy',
+    'jyjj...t...jyjjj',
+    'jj.jj....t..jjyj',
+    'yj..j.t...mmmmmm',
     'j..jjj..jm.j..j.',
-    '..P.jjj......j.j',
-    '.....jPj.mj..j..',
-    't..P..jjjm..j..j',
-    '.t..jPjjPmmj..Pm',
+    '..y.jjj......j.j',
+    '.....jyj.mj..j..',
+    't..y..jjjm..j..j',
+    '.t..jyjjymmj..ym',
   ],
   heights: [
     '0000000000001112',
@@ -1886,7 +1896,7 @@ DT.STAGES.ch10 = {
       { weather: { rain: 0.4 } },
       { focus: [3, 14] },
       { say: 'ch10_zhanghe' },
-      { spawn: [ { type: 'zhanghe', r: 3, c: 14 }, { type: 'wei_cav', r: 3, c: 13, lv: 14 }, { type: 'wei_cav', r: 4, c: 14, lv: 14 } ] },
+      { spawn: [ { type: 'zhanghe_late', r: 3, c: 14 }, { type: 'wei_cav', r: 3, c: 13, lv: 14 }, { type: 'wei_cav', r: 4, c: 14, lv: 14 } ] },
     ]},
     // 6턴: 위군 본진에서 또 지원군
     { id: 'wave2', when: { turn: 6, phase: 'ally' }, do: [
@@ -1974,6 +1984,8 @@ DT.STORY = {
     { who: 'lubu', emo: '💢', t: '뭐라? 촌구석 백정 놈이 감히!' },
     { who: 'guanyu', t: '익덕 혼자 둘 수는 없지. 형님, 우리 셋이 함께 갑시다.' },
     { who: 'liubei', t: '좋다. 여포는 혼자서 이길 상대가 아니다. 셋이 함께 둘러싸고 싸우자!' },
+    { who: 'scout', t: '공손찬 장군의 병사들도 세 분을 돕겠다고 합니다!' },
+    { tip: '공손찬군 창병·궁병이 함께 싸워요. 병사가 쓰러져도 패배는 아니에요.' },
     { tip: '한 적을 세 방향 이상에서 둘러싸면 "협공"으로 그 적의 방어가 30% 떨어져요.' },
     { tip: '여포의 체력을 절반 이하로 줄이면 승리! 몇 턴 뒤 관문에서 적 지원군이 나오니 서두르세요.' },
   ]},
@@ -2022,7 +2034,8 @@ DT.STORY = {
     { music: '장판파 돌파' },
     { who: 'zhanghe', t: '흰 갑옷의 장수를 놓치지 마라! 승상께서 반드시 사로잡으라 하셨다!' },
     { who: 'zhangfei', pos: 'L', t: '자룡이 오면 내가 이 장판교에서 받아 주마. 조조 놈들은 한 놈도 이 다리를 못 건넌다!' },
-    { tip: '조운은 아두를 품에 안고 있어 이동력이 1 줄었어요. 조운이 다리를 건너 강 남쪽(맨 아래 줄)에 닿으면 승리!' },
+    { tip: '조운은 아두를 품에 안고 있어 이동력이 1 줄었지만, 이 싸움에서는 「단기구주」로 공격 +3 · 방어 +4예요. 조운이 다리를 건너 강 남쪽(맨 아래 줄)에 닿으면 승리!' },
+    { tip: '위군 포위망은 조운이 가까이 가야 움직여요. 오래 머뭇거리면 뒤에서 추격대가 오니, 길을 골라 다리 쪽으로 곧장 달리세요.' },
     { tip: '조운이나 유비가 쓰러지면 패배해요. 장비는 다리를 지키고, 제갈량의 계략으로 길을 열어 주세요.' },
   ]},
   ch3_pursuit: { lines: [
@@ -3077,6 +3090,35 @@ window.DT = window.DT || {};
     return { lv: L, exp: 0, hp: Math.round(T.hp + g.hp * d), atk: Math.round(T.atk + g.atk * d),
       def: Math.round(T.def + g.def * d), sp: T.sp ? Math.round(T.sp + (g.sp || 0) * d) : 0 };
   };
+  // ───────── 레벨 보정 ─────────
+  // 부대 레벨이 예상보다 낮을 때 벽에 막히지 않도록: 적 일반병은 부대 평균 레벨(+DT.LEVEL_CAP.offset)보다 높아지지 않고,
+  // 적장·이름 있는 장수는 일반병이 내려간 만큼 함께 약해져요. 부대 레벨이 충분하면 아무것도 바뀌지 않아요.
+  G.levelAdjust = (stage, allySpecs) => {
+    const cfg = DT.LEVEL_CAP || { offset: 0, on: true };
+    const heroes = allySpecs.filter(s => DT.UNIT_TYPES[s.type] && DT.UNIT_TYPES[s.type].hero);
+    const avg = heroes.length ? heroes.reduce((n, s) => n + (s.stats ? s.stats.lv : DT.UNIT_TYPES[s.type].level), 0) / heroes.length : 1;
+    const cap = Math.round(avg + (cfg.offset || 0));
+    const soldier = sp => DT.UNIT_TYPES[sp.type] && !DT.UNIT_TYPES[sp.type].hero;
+    const lvOf = sp => sp.lv || DT.UNIT_TYPES[sp.type].level;
+    const capped = sp => Math.min(lvOf(sp), Math.max(DT.UNIT_TYPES[sp.type].level, cap));
+    // 이 장에 나오는 적 일반병 (처음 + 지원군)
+    const all = stage.units.filter(u => u.side !== 'ally');
+    for (const ev of stage.events || []) for (const a of ev.do || []) if (a.spawn) for (const sp of a.spawn) if ((sp.side || 'enemy') === 'enemy') all.push(sp);
+    const sol = all.filter(soldier);
+    const shift = cfg.on === false || !sol.length ? 0
+      : Math.max(0, Math.round(sol.reduce((n, sp) => n + lvOf(sp) - capped(sp), 0) / sol.length));
+    const apply = sp => {
+      if (cfg.on === false || (sp.side || 'enemy') !== 'enemy' || !DT.UNIT_TYPES[sp.type]) return sp;
+      if (soldier(sp)) { const lv = capped(sp); return lv === lvOf(sp) ? sp : { ...sp, lv }; }
+      if (!shift || sp.stats) return sp;
+      const T = DT.UNIT_TYPES[sp.type], b = G.scaledStats(T, sp.lv), g = DT.GROWTH.hero;
+      return { ...sp, stats: { lv: Math.max(1, b.lv - shift), exp: 0,
+        hp: Math.max(Math.round(b.hp * 0.75), Math.round(b.hp - g.hp * shift)),
+        atk: Math.max(Math.round(b.atk * 0.75), Math.round(b.atk - g.atk * shift)),
+        def: Math.max(Math.round(b.def * 0.75), Math.round(b.def - g.def * shift)), sp: b.sp } };
+    };
+    return { avg, cap, shift, apply };
+  };
   // spec: { type, side, r, c, lv?, stats?, eqAtk?, eqDef?, movMod?, note?, aggro?, facing? }
   G.makeUnit = spec => {
     const T = DT.UNIT_TYPES[spec.type];
@@ -3088,7 +3130,7 @@ window.DT = window.DT || {};
       r: spec.r, c: spec.c, fr: spec.r, fc: spec.c, fh: t ? t.vh : 0,
       lv: st.lv, exp: st.exp || 0,
       hp: st.hp, maxHp: st.hp, atk: st.atk, def: st.def, mov: (T.mov || cls.mov) + (spec.movMod || 0),
-      eqAtk: spec.eqAtk || 0, eqDef: spec.eqDef || 0,
+      eqAtk: spec.eqAtk || 0, eqDef: spec.eqDef || 0, modAtk: spec.modAtk || 0, modDef: spec.modDef || 0,
       en: spec.en || 0, sp: st.sp || 0, maxSp: st.sp || 0,
       note: spec.note || '', aggro: spec.aggro ?? null,
       captures: spec.captures, lairs: spec.lairs ? spec.lairs.map(x => x.slice()) : undefined, flees: !!spec.flees,
@@ -5397,7 +5439,8 @@ window.DT = window.DT || {};
       for (const sp of a.spawn) {
         const at = freeTileNear(sp.r, sp.c);
         if (!at) continue;
-        const u = G.makeUnit({ type: sp.type, side: sp.side || 'enemy', r: at[0], c: at[1], lv: sp.lv, aggro: sp.aggro });
+        const spec = { type: sp.type, side: sp.side || 'enemy', r: at[0], c: at[1], lv: sp.lv, aggro: sp.aggro };
+        const u = G.makeUnit(S.levelAdj ? S.levelAdj.apply(spec) : spec);
         u.alpha = 0; u.spawned = true;
         S.units.push(u);
         made.push(u);
@@ -5763,11 +5806,13 @@ window.DT = window.DT || {};
   };
 
   // 명부의 장수를 전투 유닛 설정으로 (장비 보너스 포함)
+  // extra.atkMod / defMod: 그 장에서만 붙는 힘 (예: 3장 조운의 단기구주). 장비처럼 따로 계산해서 기록에는 남지 않아요
   function mk(id, r, c, extra = {}) {
     if (!CP.heroes[id]) join(id);
     const h = CP.heroes[id], b = Cn.equipBonus(h);
-    return { type: id, side: 'ally', r, c, eqAtk: b.atk, eqDef: b.def,
-      stats: { lv: h.lv, exp: h.exp, hp: h.hp, atk: h.atk + b.atk, def: h.def + b.def, sp: h.sp }, ...extra };
+    const { atkMod = 0, defMod = 0, ...rest } = extra;
+    return { type: id, side: 'ally', r, c, eqAtk: b.atk, eqDef: b.def, modAtk: atkMod, modDef: defMod,
+      stats: { lv: h.lv, exp: h.exp, hp: h.hp, atk: h.atk + b.atk + atkMod, def: h.def + b.def + defMod, sp: h.sp }, ...rest };
   }
   // 전투 도중 합류하는 장수 (예: 8장 조운의 구원). 부대에 없거나 떠난 장수면 null
   Cn.heroSpec = (id, r, c) => (Cn.ensure() && CP.joined.includes(id) ? mk(id, r, c) : null);
@@ -5787,7 +5832,7 @@ window.DT = window.DT || {};
       .map(u => {
         if (!DT.UNIT_TYPES[u.type].hero) return guest(u);
         if (u.catchUp) catchUp(u.type);
-        return mk(u.type, u.r, u.c, { movMod: u.movMod, note: u.note, facing: u.facing });
+        return mk(u.type, u.r, u.c, { movMod: u.movMod, note: u.note, facing: u.facing, atkMod: u.atkMod, defMod: u.defMod });
       });
   };
   // 이야기상 꼭 나가야 하는 장수가 그동안 출전을 못 해 레벨이 낮으면, 부대 평균 레벨까지 끌어올려 줘요 (catchUp: true)
@@ -5938,7 +5983,7 @@ window.DT = window.DT || {};
       const h = CP.heroes[u.type];
       before[u.type] = h.lv;
       h.lv = u.lv; h.exp = u.exp; h.hp = u.maxHp;
-      h.atk = u.atk - u.eqAtk; h.def = u.def - u.eqDef; h.sp = u.maxSp;
+      h.atk = u.atk - u.eqAtk - (u.modAtk || 0); h.def = u.def - u.eqDef - (u.modDef || 0); h.sp = u.maxSp;
     }
     CP.gold += earned + clear;
     CP.items = { ...S.items };
@@ -7072,8 +7117,9 @@ window.DT = window.DT || {};
   function loadStage(id) {
     S.stage = DT.STAGES[id];
     S.map = G.buildMap(S.stage);
-    const enemies = S.stage.units.filter(u => u.side !== 'ally');
     const allies = G.Campaign.allySpecs(S.stage);
+    S.levelAdj = G.levelAdjust(S.stage, allies);   // 부대 레벨이 낮으면 적 일반병 레벨을 맞춤
+    const enemies = S.stage.units.filter(u => u.side !== 'ally').map(S.levelAdj.apply);
     S.units = [...allies, ...enemies].map(G.makeUnit);
     S.turn = 1; S.phase = 'ally';
     S.result = null; S.ending = false;
