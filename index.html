@@ -113,6 +113,8 @@
   /* 다시 묻기 (확인 창) */
   #confirm { position: absolute; inset: 0; z-index: 26; background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; }
   #confirm.hidden { display: none; }
+  #cfMsg .cf-line { display: flex; gap: 0.6em; text-align: left; margin: 4px 0; } #cfMsg .cf-line small { flex: 0 0 4.2em; color: #d8b56a; }
+  #cfMsg .cf-note { margin-top: 10px; font-size: 0.86em; opacity: 0.8; }
   #cfBox { min-width: 420px; max-width: 620px; padding: 20px 26px 18px; text-align: center; animation: cfIn .16s ease-out; }
   @keyframes cfIn { from { transform: scale(0.92); opacity: 0; } }
   #cfTitle { font-size: 24px; color: #f3d27a; margin-bottom: 10px; letter-spacing: 2px; }
@@ -10028,6 +10030,7 @@ window.DT = window.DT || {};
   }
 
   Camp.open = () => {
+    Camp.openedAt = performance.now();
     const bg = DT.Assets.get('bg_camp');
     $('camp').style.backgroundImage = bg ? `url("${bg.src}")` : 'none';
     if (Camp.tab === 'deploy' && !(nextStage() && nextStage().deploy)) Camp.tab = 'heroes';
@@ -10224,6 +10227,30 @@ window.DT = window.DT || {};
       <div class="slot-row auto"><b>자동 저장</b><span>${G.Campaign.slotSummary(auto)}</span></div>${rows}`;
   }
 
+  // ───────── 출전 ─────────
+  // [다음 전투]를 눌러도 바로 시작하지 않고 한 번 더 물어요 (2026-12-14).
+  // 대화를 넘기려고 오른쪽 아래(▼ 자리)를 계속 누르다 보면, 진영이 뜨자마자 같은 자리의 [다음 전투]가 눌려
+  // 상점에 들를 틈도 없이 전투가 시작되곤 했어요. 진영이 뜬 뒤 1초 동안은 이 버튼을 무시하고,
+  // 눌렀을 때는 출전 장수·도구·군자금을 보여 주며 [출전 ▶] / [더 준비하기] 를 고르게 해요.
+  Camp.guardMs = 1000;
+  Camp.go = async () => {
+    const st = nextStage();
+    if (!st || G.UI.confirmOpen()) return;
+    if (performance.now() - (Camp.openedAt || 0) < Camp.guardMs) return;   // 진영이 막 뜬 참 → 넘기던 손가락
+    const cp = CP();
+    const ids = st.deploy ? G.Campaign.deployList(st)
+      : st.units.filter(u => u.side === 'ally' && DT.UNIT_TYPES[u.type].hero && cp.heroes[u.type]).map(u => u.type);
+    const heroes = ids.map(id => `${DT.UNIT_TYPES[id].name} Lv.${cp.heroes[id].lv}`).join(' · ');
+    const items = Object.entries(DT.ITEMS).filter(([id]) => cp.items[id] > 0).map(([id, it]) => `${it.name} ${cp.items[id]}`).join(' · ') || '없음';
+    const msg = [   // #cfMsg 는 줄바꿈을 그대로 보여 주므로 한 줄로 이어 붙임
+      `<div class="cf-line"><small>출전</small> ${heroes || '이야기에 나오는 장수들'}</div>`,
+      `<div class="cf-line"><small>도구</small> ${items}</div>`,
+      `<div class="cf-line"><small>군자금</small> ${cp.gold}금</div>`,
+      '<div class="cf-note">상점·장비·출전 준비가 덜 됐으면 [더 준비하기]를 누르세요.</div>'].join('');
+    const ok = await G.UI.confirm({ title: `${st.chapter} ${st.title} — 출전할까요?`, msg, ok: '출전 ▶', cancel: '더 준비하기' });
+    if (ok && CP().next === st.id && !$('camp').classList.contains('hidden')) G.Campaign.startChapter(st.id);
+  };
+
   // ───────── 입력 ─────────
   function bind() {
     $('campTabs').addEventListener('click', e => {
@@ -10243,7 +10270,7 @@ window.DT = window.DT || {};
       else if (b.dataset.save) { G.Campaign.save(b.dataset.save); msg(`슬롯 ${b.dataset.save}에 저장했어요`); render(); }
       else if (b.dataset.load) { if (G.Campaign.load(b.dataset.load)) { msg(`슬롯 ${b.dataset.load}의 기록을 불러왔어요`); G.Campaign.continueGame(); } }
     });
-    $('campGo').addEventListener('click', () => G.Campaign.startChapter(CP().next));
+    $('campGo').addEventListener('click', () => Camp.go());
     $('campTitle').addEventListener('click', () => G.Campaign.showTitle());
   }
   bind();
